@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My GitHub Search Engine</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #fff; color: #202124; }
+        .search-container { max-width: 650px; margin: 20px auto; text-align: center; }
+        .logo { font-size: 48px; font-weight: bold; margin-bottom: 20px; letter-spacing: -1px; }
+        .logo span:nth-child(1) { color: #4285F4; }
+        .logo span:nth-child(2) { color: #EA4335; }
+        .logo span:nth-child(3) { color: #FBBC05; }
+        .logo span:nth-child(4) { color: #4285F4; }
+        .logo span:nth-child(5) { color: #34A853; }
+        .logo span:nth-child(6) { color: #EA4335; }
+        input[type="text"] { width: 80%; padding: 12px 20px; font-size: 16px; border: 1px solid #dfe1e5; border-radius: 24px; outline: none; box-shadow: 0 1px 6px rgba(32,33,36,0.28); }
+        input[type="text"]:focus { box-shadow: 0 1px 6px rgba(32,33,36,0.35); }
+        button { padding: 10px 20px; margin-top: 15px; background-color: #f8f9fa; border: 1px solid #f8f9fa; border-radius: 4px; color: #3c4043; cursor: pointer; font-size: 14px; }
+        button:hover { border: 1px solid #c6c6c6; color: #222; }
+        .results-container { max-width: 650px; margin: 40px auto 0 auto; text-align: left; }
+        .result-item { margin-bottom: 30px; }
+        .result-url { font-size: 12px; color: #202124; margin-bottom: 4px; display: block; word-break: break-all; }
+        .result-title { font-size: 20px; color: #1a0dab; text-decoration: none; display: inline-block; margin-bottom: 4px; }
+        .result-title:hover { text-decoration: underline; }
+        .result-snippet { font-size: 14px; color: #4d5156; line-height: 1.58; }
+        .no-results { color: #70757a; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <form action="/" method="GET">
+            <div class="logo">
+                <span>G</span><span>i</span><span>t</span><span>S</span><span>e</span><span>e</span><span>k</span>
+            </div>
+            <input type="text" name="q" value="{{ query }}" placeholder="Search the cached web..." required autocomplete="off">
+            <br>
+            <button type="submit">Search Info</button>
+        </form>
+    </div>
+
+    <div class="results-container">
+        {% if query %}
+            {% if results %}
+                <p style="color: #70757a; font-size: 14px; margin-bottom: 20px;">Found {{ results|length }} matching documents</p>
+                {% for result in results %}
+                    <div class="result-item">
+                        <span class="result-url">{{ result.url }}</span>
+                        <a class="result-title" href="{{ result.url }}" target="_blank">{{ result.title }}</a>
+                        <div class="result-snippet">{{ result.snippet }}</div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="no-results">Your search - <strong>{{ query }}</strong> - did not match any documents in our crawl index.</p>
+            {% endif %}
+        {% endif %}
+    </div>
+
+</body>
+</html>
